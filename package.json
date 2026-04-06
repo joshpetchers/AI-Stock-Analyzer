@@ -1,0 +1,80 @@
+{
+  "name": "trade-signal",
+  "displayName": "Trade Signal — AI News Analyzer",
+  "description": "Pulls firm-specific financial news from RSS feeds and generates AI-powered equity trade recommendations",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "trade-signal",
+          "title": "Trade Signal",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "trade-signal": [
+        {
+          "type": "webview",
+          "id": "trade-signal.panel",
+          "name": "Trade Signal"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "trade-signal.analyze",
+        "title": "Analyze Ticker",
+        "category": "Trade Signal"
+      },
+      {
+        "command": "trade-signal.setApiKey",
+        "title": "Set Anthropic API Key",
+        "category": "Trade Signal"
+      }
+    ],
+    "configuration": {
+      "title": "Trade Signal",
+      "properties": {
+        "tradeSignal.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Anthropic API key for Claude-powered analysis",
+          "markdownDescription": "Get your key at [console.anthropic.com](https://console.anthropic.com)"
+        },
+        "tradeSignal.maxArticles": {
+          "type": "number",
+          "default": 8,
+          "description": "Max articles to analyze per ticker (1-20)"
+        },
+        "tradeSignal.rssFeeds": {
+          "type": "array",
+          "default": [
+            "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL&region=US&lang=en-US",
+"https://feeds.finance.yahoo.com/rss/2.0/headline?s=MSFT&region=US&lang=en-US",
+"https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA&region=US&lang=en-US"
+          ],
+          "description": "RSS feed URLs to monitor"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.6"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.22.0"
+  }
+}
